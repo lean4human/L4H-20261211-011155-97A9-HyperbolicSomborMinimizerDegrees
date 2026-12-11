@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-011155-97A9-HyperbolicSomborMinimizerDegrees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $n,\\ell$ with $\\ell\\ge 2$ and $n>5(\\ell-1)$, let $G$ be any finite connected simple graph with $n$ vertices and cyclomatic number $\\ell$. Suppose $\\operatorname{HSO}(G)\\le \\operatorname{HSO}(H)$ for every finite connected simple graph $H$ with $n$ vertices and cyclomatic number $\\ell$. Must both the minimum degree $\\delta(G)$ and the maximum degree $\\Delta(G)$ belong to $\\{2,3\\}$?",
+          "title": "Minimum and maximum degrees of hyperbolic Sombor minimizers",
+          "value": "The assertion gives a degree restriction on every hyperbolic Sombor minimizer among connected simple graphs of the prescribed order and cyclomatic number, including ties."
+        },
+        "zh": {
+          "statement": "对任意满足 $\\ell\\ge 2$ 和 $n>5(\\ell-1)$ 的整数 $n,\\ell$，设 $G$ 是任意一个有 $n$ 个顶点、圈秩为 $\\ell$ 的有限连通简单图。假设对每个同样有 $n$ 个顶点、圈秩为 $\\ell$ 的有限连通简单图 $H$，都有 $\\operatorname{HSO}(G)\\le \\operatorname{HSO}(H)$。那么 $G$ 的最小度 $\\delta(G)$ 与最大度 $\\Delta(G)$ 是否都属于 $\\{2,3\\}$？",
+          "title": "双曲 Sombor 指数最小化图的最小度与最大度",
+          "value": "该猜想限制了同阶同圈秩的连通简单图中每个双曲 Sombor 指数最小化图的度数，也涵盖并列最小的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Abeer M. Albalahi",
+          "Shibsankar Das",
+          "Akbar Ali",
+          "Jayjit Barman",
+          "Amjad E. Hamza"
+        ],
+        "locator": "Section 4, page 115, Conjecture 4.2, the hyperbolic Sombor minimization branch",
+        "path": "README.md",
+        "prior_credit": "The five authors jointly proposed this assertion in the hyperbolic Sombor branch of Conjecture 4.2.",
+        "revision": "3d9053568d4243ed29294e83781a2928d85fb104",
+        "sha256": "6b513d0c40c57d7725c2d04b54ad0ce1fc2ac8ee7b18bec7b2e7eb17dbe692f6"
+      },
+      "state": "preparing",
+      "target_digest": "dda4b597da0937a4725ad696b798fb6f18c879a90db51c332ecd7602274e5829"
+    }
+  }
 }
