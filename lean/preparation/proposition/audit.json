@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Cyclomatic number two is admissible and equality at the stated order threshold is excluded by the strict inequality.",
+      "clause": "parameter-bounds",
+      "conclusion": "The two bounds guard the entire assertion about the minimum and maximum degrees of each minimizer.",
+      "definitions": "Order is the number of vertices and the cyclomatic number counts a smallest sufficient edge deletion.",
+      "dependencies": "The lower bound ensures that subtraction of one agrees over integers and natural numbers throughout the guarded domain.",
+      "hypotheses": "The cyclomatic number is at least two and the order strictly exceeds five times one less than the cyclomatic number.",
+      "nonvacuity": "The bounds imply at least six vertices and allow a cycle with the cyclomatic number minus one distinct added chords.",
+      "quantifiers": "The order and cyclomatic number are universally quantified before the candidate and comparison graphs.",
+      "scope_and_credit": "Both parameter inequalities occur in the original Conjecture 4.2 of the five credited authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order bound gives a nonempty vertex set. Connectedness holds for every graph admitted to the comparison class.",
+      "clause": "finite-connected-graph",
+      "conclusion": "Any such candidate that also meets the minimization hypothesis is subject to both degree restrictions.",
+      "definitions": "A simple graph on the finite label type represents a finite undirected graph without multiple edges or loops.",
+      "dependencies": "Mathlib supplies finite labels, the simple graph representation and the usual graph connectedness predicate.",
+      "hypotheses": "The candidate must be connected and its least number of deleted edges to reach acyclicity must equal the prescribed cyclomatic number.",
+      "nonvacuity": "Relabelling any finite simple graph of the prescribed order by the finite label type preserves all the quantities used.",
+      "quantifiers": "After fixing both parameters, the statement ranges over every candidate graph of that order.",
+      "scope_and_credit": "The graph class follows Section 1 and Conjecture 4.2 of the Albalahi, Das, Ali, Barman, and Hamza article.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An acyclic graph already admits the empty deletion set and has cyclomatic number zero. The conjecture starts at two.",
+      "clause": "cyclomatic-number",
+      "conclusion": "The natural number infimum selects the minimum deletion size, which each graph must match to enter the class.",
+      "definitions": "The subset constraint restricts deletions to actual edges, and acyclicity tests the graph after deletion.",
+      "dependencies": "The definition uses the natural number infimum and the Mathlib graph operations for edge deletion and acyclicity.",
+      "hypotheses": "The graph has finitely many edges, so every considered deletion set is finite and its cardinality is defined.",
+      "nonvacuity": "Deleting all edges leaves an edgeless acyclic graph, so the set of candidate cardinalities is nonempty.",
+      "quantifiers": "The definition ranges over natural numbers realized as the cardinalities of admissible edge deletion sets.",
+      "scope_and_credit": "The minimum edge deletion definition appears directly in Section 4 on printed page 115 of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal endpoint degrees make the two choices of endpoint interchangeable. Isolated vertices never supply summands.",
+      "clause": "hyperbolic-sombor-index",
+      "conclusion": "The sum defines the real number used for every comparison in the hyperbolic Sombor minimization hypothesis.",
+      "definitions": "The term is the real square root of the sum of squared endpoint degrees divided by the smaller endpoint degree.",
+      "dependencies": "The finite edge sum and symmetric lift implement unordered summation. Real coercion supports division and square root.",
+      "hypotheses": "Each contributing pair is an edge, so both endpoints have positive degree and the denominator is positive.",
+      "nonvacuity": "An admissible connected graph has at least six vertices and at least one edge, so its index has actual edge terms.",
+      "quantifiers": "The sum ranges over each unordered edge once and takes the two degrees in the graph whose index is evaluated.",
+      "scope_and_credit": "Printed pages 108 and 109 give the hyperbolic index definition, with the minimum in the denominator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality permits equality, including the comparison with the candidate graph itself.",
+      "clause": "global-minimality",
+      "conclusion": "This hypothesis selects every global minimizer for the degree conclusion, with each tied minimizer included.",
+      "definitions": "Global minimization means that the candidate index is at most every index attained in the comparison class.",
+      "dependencies": "The comparison uses the real order and applies the same index and cyclomatic number functions to both graphs.",
+      "hypotheses": "The comparison graph is connected on the same finite label type and has the same prescribed cyclomatic number.",
+      "nonvacuity": "There are finitely many graphs on a fixed finite label type. The nonempty admissible class therefore attains a minimum.",
+      "quantifiers": "For each candidate graph, every connected comparison graph of the same order and cyclomatic number is tested.",
+      "scope_and_credit": "The word respectively in Conjecture 4.2 pairs minimization with HSO and pairs maximization with CDSO.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witnesses can coincide syntactically. The common bounds still express the two attained extrema exactly.",
+      "clause": "minimum-and-maximum-degrees",
+      "conclusion": "The minimum degree is either two or three, and independently the maximum degree is either two or three.",
+      "definitions": "The lower witness attains the minimum degree and the upper witness attains the maximum degree in the finite graph.",
+      "dependencies": "The conclusion uses natural number degrees and their order on the finite label type to express the two extrema.",
+      "hypotheses": "The conclusion applies to each connected graph meeting the parameter constraints and the global minimization hypothesis.",
+      "nonvacuity": "The positive order supplies vertices and a finite degree list, so the minimum and maximum are both attained.",
+      "quantifiers": "For each qualifying minimizer there are witnesses for both degree extrema, and their degrees bound every vertex degree.",
+      "scope_and_credit": "The two degree restrictions are joined by and in the five authors’ original statement of Conjecture 4.2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e5a8f639b199d033bbc213cba5d9c6b8981ad70e972ad5fca340360f267b5bc4",
+  "repository": "lean4human/L4H-20261211-011155-97A9-HyperbolicSomborMinimizerDegrees",
+  "reviewer_operation": "site-review-XKZTREEWp25hSZmiJxZcRvJnwdg0nAnSeSx8BLzORJc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The journal article on pages 109 and 115 supplies the index, graph conventions, cyclomatic number and full Conjecture 4.2. The word respectively makes the HSO minimization assertion an independently stated branch. The frozen manuscript and Lean proposition contain the parameter bounds, admitted graph class, two definitions, global comparison and both degree restrictions. The quantified comparison covers ties, and finite degree witnesses capture the entire conclusion.",
+  "source_digest": "6b513d0c40c57d7725c2d04b54ad0ce1fc2ac8ee7b18bec7b2e7eb17dbe692f6",
+  "target_id": "proposition"
+}

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $n,\\ell$ with $\\ell\\ge 2$ and $n>5(\\ell-1)$",
+      "id": "parameter-bounds",
+      "lean_fragment": "∀ (n ℓ : ℕ), 2 ≤ ℓ → n > 5 * (ℓ - 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $G$ be any finite connected simple graph with $n$ vertices and cyclomatic number $\\ell$.",
+      "id": "finite-connected-graph",
+      "lean_fragment": "∀ (G : SimpleGraph (Fin n)),\n        G.Connected → cyclomaticNumber n G = ℓ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cyclomatic number of a graph is the minimum number of edges whose deletion leaves an acyclic graph.",
+      "id": "cyclomatic-number",
+      "lean_fragment": "let cyclomaticNumber (n : ℕ) (G : SimpleGraph (Fin n)) : ℕ :=\n    sInf {k : ℕ | ∃ removed : Finset (Sym2 (Fin n)),\n      removed ⊆ G.edgeFinset ∧ removed.card = k ∧ (G.deleteEdges removed).IsAcyclic}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $d_G(u)$ for the degree of a vertex $u$ and $E(G)$ for the set of unordered edges. The hyperbolic Sombor index is\n$$\n\\operatorname{HSO}(G)=\\sum_{uv\\in E(G)}\n\\frac{\\sqrt{d_G(u)^2+d_G(v)^2}}{\\min\\{d_G(u),d_G(v)\\}}.\n$$\nEach edge is counted once.",
+      "id": "hyperbolic-sombor-index",
+      "lean_fragment": "let hso (n : ℕ) (G : SimpleGraph (Fin n)) : ℝ :=\n    Finset.sum G.edgeFinset fun e =>\n      Sym2.lift ⟨\n        (fun u v => Real.sqrt ((G.degree u : ℝ)^2 + (G.degree v : ℝ)^2) /\n          min (G.degree u : ℝ) (G.degree v : ℝ)),\n        (fun u v => by dsimp; rw [add_comm, min_comm])⟩ e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $\\operatorname{HSO}(G)\\le \\operatorname{HSO}(H)$ for every finite connected simple graph $H$ with $n$ vertices and cyclomatic number $\\ell$.",
+      "id": "global-minimality",
+      "lean_fragment": "(∀ (H : SimpleGraph (Fin n)),\n          H.Connected → cyclomaticNumber n H = ℓ → hso n G ≤ hso n H) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must both the minimum degree $\\delta(G)$ and the maximum degree $\\Delta(G)$ belong to $\\{2,3\\}$?",
+      "id": "minimum-and-maximum-degrees",
+      "lean_fragment": "∃ u w : Fin n,\n          (∀ v : Fin n, G.degree u ≤ G.degree v ∧ G.degree v ≤ G.degree w) ∧\n          (G.degree u = 2 ∨ G.degree u = 3) ∧ (G.degree w = 2 ∨ G.degree w = 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3d9053568d4243ed29294e83781a2928d85fb104",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the exact minimization branch, including every tied minimizer. It represents the two degree extrema by vertices attaining them.",
+      "credit": "Abeer M. Albalahi, Shibsankar Das, Akbar Ali, Jayjit Barman, and Amjad E. Hamza jointly proposed this assertion in Conjecture 4.2 on page 115 of their 2025 article.",
+      "motivation": "The conjecture asks whether fixing the order and cyclomatic number forces a common degree restriction on all graphs that minimize the hyperbolic Sombor index.",
+      "statement": "For every pair of integers $n,\\ell$ with $\\ell\\ge 2$ and $n>5(\\ell-1)$, let $G$ be any finite connected simple graph with $n$ vertices and cyclomatic number $\\ell$. Suppose $\\operatorname{HSO}(G)\\le \\operatorname{HSO}(H)$ for every finite connected simple graph $H$ with $n$ vertices and cyclomatic number $\\ell$. Must both the minimum degree $\\delta(G)$ and the maximum degree $\\Delta(G)$ belong to $\\{2,3\\}$?",
+      "title": "Minimum and maximum degrees of hyperbolic Sombor minimizers"
+    },
+    "zh": {
+      "contribution": "Lean 将双曲 Sombor 指数最小化分支表为独立命题，涵盖并列达到最小值的图，并用实际达到度数极值的顶点表达结论。",
+      "credit": "Abeer M. Albalahi、Shibsankar Das、Akbar Ali、Jayjit Barman 和 Amjad E. Hamza 在二零二五年论文第 115 页的猜想 4.2 中共同提出这一断言。",
+      "motivation": "原作者考察固定顶点数与圈秩的连通简单图，询问双曲 Sombor 指数在这一类图中达到最小时，度数会受到怎样的限制。",
+      "statement": "对任意满足 $\\ell\\ge 2$ 和 $n>5(\\ell-1)$ 的整数 $n,\\ell$，设 $G$ 是任意一个有 $n$ 个顶点、圈秩为 $\\ell$ 的有限连通简单图。假设对每个同样有 $n$ 个顶点、圈秩为 $\\ell$ 的有限连通简单图 $H$，都有 $\\operatorname{HSO}(G)\\le \\operatorname{HSO}(H)$。那么 $G$ 的最小度 $\\delta(G)$ 与最大度 $\\Delta(G)$ 是否都属于 $\\{2,3\\}$？",
+      "title": "双曲 Sombor 指数最小化图的最小度与最大度"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-011155-97A9-HyperbolicSomborMinimizerDegrees",
+  "review_scope": {
+    "boundary_cases": "Cyclomatic number two satisfies the lower bound. Equality at the order threshold falls outside the conjecture. The weak comparison includes tied minimizers, and the order bound supplies vertices for both extrema.",
+    "correspondence": {
+      "conclusion": "The degrees of vertices attaining the minimum and maximum each belong to the set consisting of two and three.",
+      "correspondence": "Finite graph labels preserve all graph isomorphism types. A comparison with every graph of the same permitted class expresses global minimization, and the vertex witnesses express both attained degree extrema.",
+      "definitions": "Printed page 109 provides the finite simple graph convention and the hyperbolic Sombor edge sum. Printed page 115 provides the minimum edge deletion definition of cyclomatic number.",
+      "hypotheses": "The cyclomatic number is at least two and the order exceeds five times one less than the cyclomatic number. Both graphs are connected and of the prescribed order and cyclomatic number.",
+      "reviewer": "site-review-XKZTREEWp25hSZmiJxZcRvJnwdg0nAnSeSx8BLzORJc",
+      "scope": "The source explicitly pairs the two indices with their respective directions. This target covers the full hyperbolic Sombor minimization assertion and both degree conditions in that assertion.",
+      "source_statement": "Conjecture 4.2 on printed page 115 asks about the minimum and maximum degrees of extrema at fixed order and cyclomatic number. Its second pairing is for hyperbolic Sombor minimizers."
+    },
+    "dependencies": "The target uses Mathlib for finite labels, simple graphs, unordered edges, graph deletion, acyclicity, natural number infima and real square roots. The original definitions and conjecture suffice to read the proposition.",
+    "domains": "The order, cyclomatic number and degrees use natural numbers. The displayed source uses integers for the parameters and the hypotheses make them positive. The index values are real numbers.",
+    "nonvacuity": "The bounds ensure enough vertices to start with a cycle on the prescribed order and add a number of distinct chords equal to one less than the cyclomatic number. The cycle begins at cyclomatic number one and each chord increases it by one. A minimum is attained in the resulting nonempty finite comparison class.",
+    "preparer": "site-publication-3d9053568d4243ed29294e83781a2928d85fb104",
+    "reviewer": "site-review-XKZTREEWp25hSZmiJxZcRvJnwdg0nAnSeSx8BLzORJc",
+    "source_sha256": "6b513d0c40c57d7725c2d04b54ad0ce1fc2ac8ee7b18bec7b2e7eb17dbe692f6",
+    "target_digest": "dda4b597da0937a4725ad696b798fb6f18c879a90db51c332ecd7602274e5829"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Abeer M. Albalahi",
+      "Shibsankar Das",
+      "Akbar Ali",
+      "Jayjit Barman",
+      "Amjad E. Hamza"
+    ],
+    "locator": "Section 4, page 115, Conjecture 4.2, the hyperbolic Sombor minimization branch",
+    "path": "README.md",
+    "prior_credit": "The five authors jointly proposed this assertion in the hyperbolic Sombor branch of Conjecture 4.2.",
+    "revision": "3d9053568d4243ed29294e83781a2928d85fb104",
+    "sha256": "6b513d0c40c57d7725c2d04b54ad0ce1fc2ac8ee7b18bec7b2e7eb17dbe692f6"
+  },
+  "source_digest": "6b513d0c40c57d7725c2d04b54ad0ce1fc2ac8ee7b18bec7b2e7eb17dbe692f6",
+  "sources": {
+    "README.md": {
+      "sha256": "6b513d0c40c57d7725c2d04b54ad0ce1fc2ac8ee7b18bec7b2e7eb17dbe692f6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let hso (n : ℕ) (G : SimpleGraph (Fin n)) : ℝ :=\n    Finset.sum G.edgeFinset fun e =>\n      Sym2.lift ⟨\n        (fun u v => Real.sqrt ((G.degree u : ℝ)^2 + (G.degree v : ℝ)^2) /\n          min (G.degree u : ℝ) (G.degree v : ℝ)),\n        (fun u v => by dsimp; rw [add_comm, min_comm])⟩ e\n  let cyclomaticNumber (n : ℕ) (G : SimpleGraph (Fin n)) : ℕ :=\n    sInf {k : ℕ | ∃ removed : Finset (Sym2 (Fin n)),\n      removed ⊆ G.edgeFinset ∧ removed.card = k ∧ (G.deleteEdges removed).IsAcyclic}\n  exact\n    ∀ (n ℓ : ℕ), 2 ≤ ℓ → n > 5 * (ℓ - 1) →\n      ∀ (G : SimpleGraph (Fin n)),\n        G.Connected → cyclomaticNumber n G = ℓ →\n        (∀ (H : SimpleGraph (Fin n)),\n          H.Connected → cyclomaticNumber n H = ℓ → hso n G ≤ hso n H) →\n        ∃ u w : Fin n,\n          (∀ v : Fin n, G.degree u ≤ G.degree v ∧ G.degree v ≤ G.degree w) ∧\n          (G.degree u = 2 ∨ G.degree u = 3) ∧ (G.degree w = 2 ∨ G.degree w = 3)\n",
+    "state": "preparing",
+    "target_digest": "dda4b597da0937a4725ad696b798fb6f18c879a90db51c332ecd7602274e5829"
+  },
+  "target_id": "proposition"
+}
