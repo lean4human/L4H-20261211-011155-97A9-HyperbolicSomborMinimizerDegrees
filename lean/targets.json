@@ -24,6 +24,30 @@
           "value": "该猜想限制了同阶同圈秩的连通简单图中每个双曲 Sombor 指数最小化图的度数，也涵盖并列最小的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Cyclomatic number two satisfies the lower bound. Equality at the order threshold falls outside the conjecture. The weak comparison includes tied minimizers, and the order bound supplies vertices for both extrema.",
+        "correspondence": {
+          "conclusion": "The degrees of vertices attaining the minimum and maximum each belong to the set consisting of two and three.",
+          "correspondence": "Finite graph labels preserve all graph isomorphism types. A comparison with every graph of the same permitted class expresses global minimization, and the vertex witnesses express both attained degree extrema.",
+          "definitions": "Printed page 109 provides the finite simple graph convention and the hyperbolic Sombor edge sum. Printed page 115 provides the minimum edge deletion definition of cyclomatic number.",
+          "hypotheses": "The cyclomatic number is at least two and the order exceeds five times one less than the cyclomatic number. Both graphs are connected and of the prescribed order and cyclomatic number.",
+          "reviewer": "site-review-XKZTREEWp25hSZmiJxZcRvJnwdg0nAnSeSx8BLzORJc",
+          "scope": "The source explicitly pairs the two indices with their respective directions. This target covers the full hyperbolic Sombor minimization assertion and both degree conditions in that assertion.",
+          "source_statement": "Conjecture 4.2 on printed page 115 asks about the minimum and maximum degrees of extrema at fixed order and cyclomatic number. Its second pairing is for hyperbolic Sombor minimizers."
+        },
+        "dependencies": "The target uses Mathlib for finite labels, simple graphs, unordered edges, graph deletion, acyclicity, natural number infima and real square roots. The original definitions and conjecture suffice to read the proposition.",
+        "domains": "The order, cyclomatic number and degrees use natural numbers. The displayed source uses integers for the parameters and the hypotheses make them positive. The index values are real numbers.",
+        "evidence": {
+          "audit_sha256": "53ca59fd9223aa0fc9191f1e121eec03179b99aec8d79bf5fa6f49ae3eb246a9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e5a8f639b199d033bbc213cba5d9c6b8981ad70e972ad5fca340360f267b5bc4"
+        },
+        "nonvacuity": "The bounds ensure enough vertices to start with a cycle on the prescribed order and add a number of distinct chords equal to one less than the cyclomatic number. The cycle begins at cyclomatic number one and each chord increases it by one. A minimum is attained in the resulting nonempty finite comparison class.",
+        "preparer": "site-publication-3d9053568d4243ed29294e83781a2928d85fb104",
+        "reviewer": "site-review-XKZTREEWp25hSZmiJxZcRvJnwdg0nAnSeSx8BLzORJc",
+        "source_sha256": "6b513d0c40c57d7725c2d04b54ad0ce1fc2ac8ee7b18bec7b2e7eb17dbe692f6",
+        "target_digest": "dda4b597da0937a4725ad696b798fb6f18c879a90db51c332ecd7602274e5829"
+      },
       "source": {
         "authors": [
           "Abeer M. Albalahi",
@@ -38,7 +62,7 @@
         "revision": "3d9053568d4243ed29294e83781a2928d85fb104",
         "sha256": "6b513d0c40c57d7725c2d04b54ad0ce1fc2ac8ee7b18bec7b2e7eb17dbe692f6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dda4b597da0937a4725ad696b798fb6f18c879a90db51c332ecd7602274e5829"
     }
   }
